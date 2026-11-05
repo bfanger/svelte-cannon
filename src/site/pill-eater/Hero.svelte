@@ -10,23 +10,23 @@
   let { body = $bindable() }: Props = $props();
   const position = new PE.Vec3State(-7, -5, -1);
   const rotation = new PE.Vec3State();
-  const dpad = PE.createDpad();
+  const dpad = PE.buildKeyboard();
   const force = new CANNON.Vec3();
   PE.onPreStep(() => {
     if (!body) {
       throw new Error("bind: failed");
     }
     force.setZero();
-    if ($dpad.up) {
+    if (dpad.up) {
       force.y = 1;
     }
-    if ($dpad.down) {
+    if (dpad.down) {
       force.y = -1;
     }
-    if ($dpad.left) {
+    if (dpad.left) {
       force.x = 1;
     }
-    if ($dpad.right) {
+    if (dpad.right) {
       force.x = -1;
     }
     force.normalize();
