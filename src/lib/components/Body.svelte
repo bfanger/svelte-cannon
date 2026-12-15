@@ -44,7 +44,6 @@
     children?: Snippet;
   };
   let {
-    // eslint-disable-next-line no-useless-assignment
     body: bodyProp = $bindable(),
     id,
     collisionFilterGroup = 1,
@@ -100,7 +99,6 @@
       }),
   );
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-useless-assignment
   bodyProp = body;
 
   const context = getCannonContext();

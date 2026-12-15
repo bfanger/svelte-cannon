@@ -14,14 +14,8 @@ export default defineConfig({
   ],
   server: inDocker
     ? { host: true, watch: { usePolling: true, interval: 1000 } }
-    : {
-        cors: { origin: "*" },
-      },
-  css: { devSourcemap: true },
-  test: {
-    exclude: [...configDefaults.exclude, "package"],
-  },
-  build: {
-    chunkSizeWarningLimit: 700,
-  },
+    : { cors: { origin: "*" } },
+  dev: { sourcemap: { css: true } },
+  test: { exclude: [...configDefaults.exclude, "package"] },
+  build: { chunkSizeWarningLimit: 700 },
 });

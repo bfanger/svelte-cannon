@@ -7,7 +7,7 @@
   type Props = {
     scene?: THREE.Scene;
   };
-  // eslint-disable-next-line no-useless-assignment
+
   let { scene: sceneProp = $bindable() }: Props = $props();
 
   let renderer = $state<THREE.WebGLRenderer>();
@@ -18,7 +18,7 @@
   let canvas: HTMLCanvasElement;
 
   const scene = new THREE.Scene();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-useless-assignment
+
   sceneProp = scene;
 
   $effect(() => {
